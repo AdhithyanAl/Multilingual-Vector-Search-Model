@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Model - Semantic Search</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 NLP Semantic Search</h1>
+            <p class="subtitle">Multilingual Vector Search for Tourism Brochures</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for tourism brochures (e.g., 'cheap stay near hill station' or 'कम बजट में पर्यटन')..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-button">
+                        <span>Search</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-options">
+                    <label for="topK">Results to show:</label>
+                    <select id="topK">
+                        <option value="3">3</option>
+                        <option value="5" selected>5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching...</p>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2>Search Results</h2>
+                <div id="resultsList" class="results-list"></div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <p id="errorMessage"></p>
+            </div>
+
+            <div class="info-section">
+                <h3>About</h3>
+                <p>This NLP model implements a vector search framework for multilingual tourism brochures as described in the research paper. It uses semantic search powered by multilingual sentence transformers and FAISS vector indexing. The system can understand queries in multiple languages (English, Hindi, Tamil, Spanish, French, German) and find relevant results based on meaning, enabling cross-lingual retrieval.</p>
+            </div>
+
+            <div class="stats-section">
+                <h3>System Statistics</h3>
+                <div id="statsContent" class="stats-content">
+                    <p>Loading statistics...</p>
+                </div>
+                <button id="loadStatsBtn" class="stats-button">Load Statistics</button>
+            </div>
+
+            <div class="evaluation-section">
+                <h3>System Evaluation</h3>
+                <p>View Precision, Recall, and F1-Score metrics as per the research paper methodology.</p>
+                <button id="evaluateBtn" class="evaluate-button">Run Evaluation</button>
+                <div id="evaluationResults" class="evaluation-results hidden"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Natural Language Processing Model - Built with FastAPI & Modern Web Technologies</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
